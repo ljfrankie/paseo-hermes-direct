@@ -8,9 +8,9 @@
 
 ## 前置条件和验证边界
 
-- Linux/WSL2/macOS；Node.js ≥22.19；Paseo daemon 和手机端均为 0.11.x。SDK 锁定 0.11.2。不宣称兼容旧版本或未来 0.12。
+- Linux/WSL2/macOS；Node.js ≥22.19；Paseo daemon 和手机端均为 0.17+（`paseo-plugin.json` 要求 `>=0.17.0`，开发依赖 SDK 为 0.17.4）。
 - 已安装、配置好且可以正常运行的 NousResearch/hermes-agent，以及它自己的 Python 环境。
-- 当前实现核对了 Hermes main `97a9ae8ee55d31bebce49f1fb6b5ef775323976a`、Paseo main `114389383d6f6c78a9e1580ab245b3edc81feae8` 的源码契约。Hermes 内部 API 变化快；不支持的签名会明确报错，不静默降级。
+- 当前实现核对了 Hermes main `74f77ab9b04c`（`v0.21.6+749.g74f77ab`）、Paseo `0.17.4` 的源码契约。Hermes 内部 API 变化快；不支持的签名会明确报错，不静默降级。
 - 已通过 TypeScript 类型检查，以及真实 Node→Python 子进程的协议集成测试；测试用的是模拟 AIAgent，本开发环境没有连接真实 Hermes、真实模型或手机 App。用户已在 macOS 上验证 Hermes 模块导入与 provider 模型发现，尚不能据此判定 Android 对话和流式输出通过。请在自己的服务器运行下述 smoke，再测试 Paseo 手机端。
 - ACP 本身支持流式输出，当前 Hermes ACP 源码也接入了增量回调。你遇到的问题可能涉及版本、适配层或模型 transport；这个项目提供独立接入路径，不把“ACP 天生不能流式”作为前提。
 

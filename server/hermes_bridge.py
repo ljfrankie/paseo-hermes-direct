@@ -225,7 +225,7 @@ class Bridge:
         model = self.model or "default"
         if model not in {m["id"] for m in models}:
             models.append({"id": model, "label": model})
-        emit("config", config={"model": model, "models": models, "modes": [], "thinkingOptions": [], "settings": []})
+        emit("config", config={"model": model, "models": models, "modes": [], "thinkingOptions": [], "controls": [], "providerOptions": {}})
 
     def execute_command(self, name, args, turn_id):
         if name == "compact":

@@ -1,7 +1,7 @@
 # Verification record
 
 - `npm run build`: passed.
-- `npm run typecheck`: passed against @getpaseo/plugin 0.11.2.
+- `npm run typecheck`: passed against @getpaseo/plugin 0.17.4.
 - `npm test`: 40 Node tests and 1 Python source check passed.
 - Integration tests execute the shipped Python bridge in real subprocesses, with a controlled fake Hermes installation. All observed provider events are validated using the public Paseo ProviderEventSchema.
 - Confirmed text events arrive before turn completion, with stable message IDs and no repeated final message. Covered replay and model history resume, busy rejection, interruption, permissions, failure recovery, absent capabilities, session locking, unexpected subprocess exit, and invalid cwd.
@@ -13,5 +13,6 @@
 - macOS compatibility update: removed manifest `name` for installed 0.11 builds with a stricter manifest schema; retained npm package `name` and the registered provider label. Added explicit config `label` and macOS `venv/bin/python` instructions.
 - User-reported macOS checks: `hermes_bootstrap` and `run_agent` imports succeeded; `paseo provider models hermes-direct` returned the user's configured model. Android conversation, streaming and tool execution are not established by those checks.
 - Model-selector update: negotiated session.configure independent of slash-command capability; config-before-completion event order; no extra turn/timeline messages; history and selected model/provider survive resume; route and native rebuild failures leave the session usable; busy and concurrent requests rejected; unsupported multi-field changes rejected before mutation; no-op clears and default model/provider reset.
-- Real Hermes/model request, Paseo daemon installation and Android UI verification have NOT been run in this environment. Use `npm run smoke`, then the mobile checklist in README.
-- Source contract baseline: Hermes 97a9ae8ee55d31bebce49f1fb6b5ef775323976a; Paseo 114389383d6f6c78a9e1580ab245b3edc81feae8. Other versions are not certified.
+- Paseo 0.17+ compatibility update: bumped `paseo-plugin.json` requirement to `>=0.17.0` (so daemon 0.17.4 and app 0.18.0 both satisfy requirements) and devDependencies to `@getpaseo/plugin@0.17.4` / `@getpaseo/protocol@0.17.4`; replaced deprecated `session.config.settings` emission with `controls: []` and `providerOptions: {}`; rejected non-empty `changes.providerOptions` in `session.configure`. Verified local Hermes `74f77ab9b04c` (`v0.21.6+749.g74f77ab`) import/signature compatibility and cold-start bridge handshake without calling a real model.
+- Real Hermes/model request and Android/phone UI verification have NOT been run in this environment. Use `npm run smoke`, then the mobile checklist in README.
+- Source contract baseline: Hermes `74f77ab9b04c` (`v0.21.6+749.g74f77ab`); Paseo `0.17.4`. Other versions are not certified.

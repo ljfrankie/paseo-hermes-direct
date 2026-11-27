@@ -561,12 +561,12 @@ test('configure validates all fields before mutation and supports explicit defau
   const h=await harness();
   try{
     await h.open();h.events.length=0;
-    for(const changes of [{model:'wrong',mode:'plan'},{model:'wrong',thinkingOption:'high'},{model:'wrong',settings:{x:1}},{model:' '}]){
+    for(const changes of [{model:'wrong',mode:'plan'},{model:'wrong',thinkingOption:'high'},{model:'wrong',settings:{x:1}},{model:'wrong',providerOptions:{x:1}},{model:' '}]){
       await h.connection.send({type:'session.configure',sessionId:'s1',requestId:'bad-'+h.events.length,changes});
     }
-    assert.equal(h.events.filter(e=>e.type==='request.failed').length,4);
+    assert.equal(h.events.filter(e=>e.type==='request.failed').length,5);
     assert.ok(!h.events.some(e=>e.type==='session.config'));
-    await h.connection.send({type:'session.configure',sessionId:'s1',requestId:'empty',changes:{mode:null,thinkingOption:null,settings:{}}});
+    await h.connection.send({type:'session.configure',sessionId:'s1',requestId:'empty',changes:{mode:null,thinkingOption:null,settings:{},providerOptions:{}}});
     assert.ok(h.events.some(e=>e.type==='request.completed' && e.requestId==='empty'));
     await h.connection.send({type:'session.configure',sessionId:'s1',requestId:'switch',changes:{model:'other:gui-model'}});
     await h.connection.send({type:'session.configure',sessionId:'s1',requestId:'default',changes:{model:null}});

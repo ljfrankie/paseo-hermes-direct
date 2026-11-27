@@ -157,7 +157,7 @@ export function createHermesProvider(factory: BridgeFactory = launchBridge): Pro
                   state.opening = false;
                   emit({ type: "session.opened", requestId: input.requestId, sessionId, capabilities,
                     restoration: "core", cwd: c.cwd, ...(c.persist ? { persistence: persistence(nativeId) } : {}) });
-                  emit({ type: "session.config", sessionId, config: { model: opened.model, models: opened.catalog.models, modes: [], thinkingOptions: [], settings: [] } });
+                  emit({ type: "session.config", sessionId, config: { model: opened.model, models: opened.catalog.models, modes: [], thinkingOptions: [], controls: [], providerOptions: {} } });
                   state.commands = new Set((opened.commands || []).map((c: { name: string }) => c.name));
                   if (capabilities.includes("prompt.command")) {
                     emit({ type: "session.commands", sessionId, commands: opened.commands || [] });
@@ -174,7 +174,7 @@ export function createHermesProvider(factory: BridgeFactory = launchBridge): Pro
                 const changes = input.changes;
                 // Validate the entire request before changing anything. Null/empty values
                 // for unavailable options are harmless clears, not mode/reasoning support.
-                if (changes.mode != null || changes.thinkingOption != null || Object.keys(changes.settings ?? {}).length)
+                if (changes.mode != null || changes.thinkingOption != null || Object.keys(changes.settings ?? {}).length || Object.keys(changes.providerOptions ?? {}).length)
                   throw new Error("Hermes Direct session.configure supports model changes only; configure modes/reasoning in Hermes config.yaml");
                 if (state.active || state.configuring) throw new Error("Hermes is busy; wait or stop the active turn before changing models");
                 if (changes.model === undefined) {

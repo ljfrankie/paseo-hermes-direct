@@ -6,7 +6,7 @@ English | [中文](./README.zh.md)
 
 ## Install
 
-You need Paseo 0.11.x and a working Hermes agent install on the machine that runs the Paseo daemon (the plugin pins the Paseo 0.11 SDK line; it does not claim compatibility with 0.12). Point the provider at the Python environment where Hermes is installed — not the `hermes` command:
+You need Paseo 0.17+ and a working Hermes agent install on the machine that runs the Paseo daemon. Point the provider at the Python environment where Hermes is installed — not the `hermes` command:
 
 ```bash
 export PASEO_HERMES_ROOT="$HOME/.hermes/hermes-agent"
@@ -42,9 +42,9 @@ Most Hermes integrations go through ACP, a generic protocol every agent can spea
 
 ## Versioning
 
-v0.1.0 is experimental. The plugin targets the Paseo 0.11 line (`paseo-plugin.json` requires `>=0.11.0 <0.12.0`); the patch number is the plugin's own release count.
+v0.1.0 is experimental. The plugin targets Paseo `>=0.17.0` (`paseo-plugin.json` requires `>=0.17.0`); the patch number is the plugin's own release count.
 
-Hermes's internal APIs change fast. The bridge is validated against Hermes main `97a9ae8ee55d31bebce49f1fb6b5ef775323976a` and Paseo main `114389383d6f6c78a9e1580ab245b3edc81fe8`. Unsupported Hermes signatures fail loudly with a clear error instead of silently degrading.
+Hermes's internal APIs change fast. The bridge is validated against Hermes main `74f77ab9b04c` (`v0.21.6+749.g74f77ab`) and Paseo `0.17.4`. Unsupported Hermes signatures fail loudly with a clear error instead of silently degrading.
 
 ## Use
 
